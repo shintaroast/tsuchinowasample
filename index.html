@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つちのわ｜土と人をつなぐ</title>
+<link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
+<meta name="description" content="土を育て、人をつなぎ、食卓へ届け、また土へ還す。株式会社土めぐりが営む循環型農業ブランド「つちのわ」。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  素朴・誠実・温度感。Figma「修正つちのわデザイン」の配色・書体・山なみ区切りを正とする
+IDEA   土→人→食卓→土の「わ」。山なみでセクションをつなぎ、ページ全体を一枚の畑の断面にする
+PICTURE 生産者夫婦の写真（ヒーロー）、循環図の4枚の円写真
+COLOUR 生成り#ebe6e3／土#8a6a4e／焦茶#5c422b／深緑#143b21／若芽#335d42／太陽#da5d3b（装飾だけに使う）
+TYPE   Zen Kaku Gothic New だけを使う。H1 clamp(22-44) / H2 clamp(26-44) / H3 24 / 本文16-18
+MOTION 伸びる・浮く・少し動く、の3種類だけ。ease-out cubic-bezier(.22,1,.36,1)。スキル natural-brand-ui-motion に合わせる
+*/
+:root{
+  --cream:#ebe6e3; --paper:#f4f0ec; --ink:#26190d; --ink2:#4a3a2c;
+  --soil:#8a6a4e; --soil-l:#9d7c5e; --bark:#5c422b; --bark-d:#4a3422; --forest:#143b21; --leaf:#335d42; --leaf-d:#284a34; --sun:#da5d3b;
+  --tag:#d5c6bd; --on-dark-label:#d9bf9f; --on-soil-label:#f8ecd9; --date:#7a5a3e;
+  --r:28px; --wrap:1192px;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;overflow-x:clip;-webkit-font-smoothing:antialiased;line-break:strict;word-break:auto-phrase}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ---------- テクスチャ：紙と土の粒を全体に薄く重ねる ---------- */
+
+
+/* ---------- 見出し ---------- */
+.sec-head{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{margin:0;font-size:clamp(26px,3.4vw,44px);font-weight:700;line-height:1.4;letter-spacing:.06em;text-wrap:balance}
+.sec-head .en{display:block;margin-top:10px;font-size:14px;font-weight:700;letter-spacing:.16em;color:var(--date)}
+.sec-head p{margin:26px auto 0;max-width:34em;font-size:clamp(15px,1.4vw,18px);line-height:2;text-wrap:pretty}
+.on-soil,.on-forest{color:#fff}
+.on-soil .sec-head .en{color:var(--on-soil-label)} .on-forest .sec-head .en{color:var(--on-dark-label)}
+
+/* ---------- ボタン：主（塗り）・副（線）・三次（テキスト） ---------- */
+.btn{--bg:var(--bark);--bg-h:var(--bark-d);--fg:#fff;--sh:rgba(38,25,13,.22);
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:60px;padding:0 36px 0 44px;border-radius:999px;background:var(--bg);color:var(--fg);font-size:17px;font-weight:700;letter-spacing:.08em;border:2px solid var(--bg);white-space:nowrap;cursor:pointer;
+  transition:background-color .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn .arw{width:22px;height:22px;flex:none;transition:transform .35s var(--ease)}
+.btn--leaf{--bg:var(--leaf);--bg-h:var(--leaf-d);--sh:rgba(20,59,33,.28)}
+.btn--sm{min-height:46px;padding:0 20px 0 24px;font-size:15px;gap:10px}
+.btn--sm .arw{width:18px;height:18px}
+/* 副ボタン：塗りが左から伸びる（oishii の scaleX を参考） */
+.btn--ghost{--bg:transparent;--fill:var(--bark);--fg:var(--bark);--fg-h:#fff;border-color:var(--fill);overflow:hidden}
+.btn--ghost::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:scaleX(0);transform-origin:right center;transition:transform .5s var(--ease)}
+.on-forest .btn--ghost{--fill:var(--cream);--fg:var(--cream);--fg-h:var(--forest)}
+.btn:active{transform:scale(.98)}
+.btn-row{text-align:center;margin-top:clamp(40px,5vw,64px)}
+@media (hover:hover){
+  .btn:not(.btn--ghost):hover{background:var(--bg-h);border-color:var(--bg-h);transform:translateY(-2px);box-shadow:0 10px 24px var(--sh)}
+  .btn:hover .arw,.card:hover .btn .arw{transform:translateX(4px)}
+  .btn--ghost:hover,.card:hover .btn--ghost{color:var(--fg-h)}
+  .btn--ghost:hover::before,.card:hover .btn--ghost::before{transform:scaleX(1);transform-origin:left center}
+}
+
+/* 三次：テキストリンク。下線は文字幅だけ。消えてから左から伸び直す */
+.more{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:700;font-size:16px;letter-spacing:.06em}
+.more .ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:currentColor;flex:none;transition:transform .35s var(--ease)}
+.more .ic svg{width:14px;height:14px;color:var(--cream);transition:transform .35s var(--ease)}
+.on-forest .more .ic svg{color:var(--forest)}
+.more .t{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px}
+@keyframes line{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}55%{background-size:0 1px;background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}
+@media (hover:hover){
+  .more:hover .t,.card:hover .more .t{animation:line .7s var(--ease)}
+  .more:hover .ic,.card:hover .more .ic{transform:scale(1.08)}
+  .more:hover .ic svg,.card:hover .more .ic svg{transform:translateX(2px)}
+}
+
+/* ---------- 写真とカード ---------- */
+.ph{border-radius:var(--r);overflow:hidden;background:#d8cfc8;isolation:isolate}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card{position:relative}
+.stretch::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--r)}
+.card:has(.stretch:focus-visible){outline:3px solid var(--sun);outline-offset:6px;border-radius:var(--r)}
+.stretch:focus-visible{outline:none}
+.u-line{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease);padding-bottom:2px}
+@media (hover:hover){.card:hover .ph img{transform:scale(1.04)}.card:hover .u-line{background-size:100% 1px}}
+
+/* ---------- 山なみ ---------- */
+.wave{display:block;width:100%;pointer-events:none;background:var(--tex),var(--c);-webkit-mask:url(svg/wave-mask.svg) 0 0/100% 100% no-repeat;mask:url(svg/wave-mask.svg) 0 0/100% 100% no-repeat}
+.flipx{transform:scaleX(-1)} .flipy{transform:scaleY(-1)} .flipxy{transform:scale(-1,-1)}
+
+/* ---------- ヘッダー（スクロールで小さくし、下へスクロール中は隠す） ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:70;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;transition:transform .5s var(--ease)}
+.hdr>*{pointer-events:auto}
+.hdr.is-hidden{transform:translateY(-130%)}
+.logo{display:block;background:var(--bark);padding:22px 40px 24px 24px;border-bottom-right-radius:50px;transition:padding .45s var(--ease),border-radius .45s var(--ease)}
+.logo img{width:196px;height:auto;transition:width .45s var(--ease)}
+.gnav{position:absolute;left:calc(50% + 46px);top:0;transform:translateX(-50%);width:max-content;margin-top:28px;background:#fff;border-radius:32px;padding:8px 32px;box-shadow:0 6px 24px rgba(38,25,13,.07);transition:margin .45s var(--ease)}
+.gnav ul{display:flex;gap:clamp(16px,2.4vw,36px);margin:0;padding:0;list-style:none}
+.gnav a{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 4px 8px;font-size:15px;line-height:1.4;color:var(--ink);transition:color .3s var(--ease)}
+.gnav a small{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--date)}
+.gnav a::after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:2px;border-radius:2px;background:var(--leaf);transform:scaleX(0);transition:transform .4s var(--ease)}
+.gnav a[aria-current="true"]::after{transform:scaleX(1)}
+.gnav a[aria-current="true"]{color:var(--leaf)}
+@media (hover:hover){.gnav a:hover{color:var(--leaf)}.gnav a:hover::after{transform:scaleX(1)}}
+.hact{position:relative;margin:28px 60px 0 0;display:flex;gap:12px;align-items:flex-start}
+.sq{display:grid;place-items:center;align-content:center;gap:6px;width:120px;height:120px;border-radius:30px;background:#fff;color:var(--ink);font-size:14px;line-height:1.3;text-align:center;box-shadow:0 6px 24px rgba(38,25,13,.08);transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .3s,visibility .3s}
+.sq small{font-size:12px;font-weight:700;color:var(--date);letter-spacing:.06em}
+.sq svg{width:58px;height:44px;color:var(--soil-l);transition:transform .35s var(--ease)}
+@media (hover:hover){.sq:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(38,25,13,.14)}.sq:hover svg{transform:translateY(-2px) rotate(-4deg)}}
+.hcta{position:absolute;right:0;top:0;opacity:0;visibility:hidden;transform:translateY(-6px);min-height:56px}
+.hdr.is-compact .logo{padding:10px 26px 12px 14px;border-bottom-right-radius:34px}
+.hdr.is-compact .logo img{width:142px}
+.hdr.is-compact .gnav{margin-top:14px}
+.hdr.is-compact .hact{margin-top:18px}
+.hdr.is-compact .sq-contact{opacity:0;visibility:hidden;transform:scale(.9)}
+.hdr.is-compact .hcta{opacity:1;visibility:visible;transform:none;transition:opacity .35s .1s,transform .45s .1s var(--ease),visibility 0s,background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.menu-btn{display:none;cursor:pointer;border:0}
+
+/* ---------- MV：yachiyo-egg の実測に合わせる
+   Swiper相当：帯全体を 2000ms ease で送る／4000ms 待つ／中央の写真＋左右がのぞく（slidesPerView 1.528）／間隔36px
+   写真は 920×532（画面幅の約64%）を角丸の四角のマスクで切る。手描き風の里山を写真の下に重ね、コピーは写真に重ねず里山の下に置く ---------- */
+.hero{--sw:min(920px,64vw);--sh:calc(var(--sw) * 532 / 920);--gap:36px;position:relative;padding-top:150px;overflow:hidden}
+.mv{position:relative;height:var(--sh)}
+.mv-track{position:absolute;top:0;left:0;display:flex;gap:var(--gap);height:100%;will-change:transform}
+.mv-track.anim{transition:transform 2s ease}
+.mv-slide{flex:0 0 var(--sw);height:100%;background:#cfc6bd;-webkit-mask:url(svg/mask-squircle.svg) center/100% 100% no-repeat;mask:url(svg/mask-squircle.svg) center/100% 100% no-repeat}
+.mv-slide img{width:100%;height:100%;object-fit:cover}
+.mv-sun{position:absolute;z-index:3;width:118px;right:calc(50% - var(--sw) / 2 - 64px);top:-58px;animation:kSun 3s steps(2) infinite;pointer-events:none}
+.mv-cloud{position:absolute;z-index:3;pointer-events:none;animation:kCloud 3s steps(2) infinite}
+.mv-cloud.c1{width:200px;left:calc(50% - var(--sw) / 2 - 130px);top:34px}
+.mv-cloud.c2{width:150px;right:calc(50% - var(--sw) / 2 - 150px);top:150px;animation-name:kCloud2}
+@keyframes kSun{to{transform:rotate(338deg)}}
+@keyframes kCloud{to{transform:translate(60px,10px)}}
+@keyframes kCloud2{to{transform:translate(30px,5px)}}
+.mv-ground{position:relative;z-index:2;margin-top:calc(var(--sh) * -0.16);line-height:0;pointer-events:none}
+.mv-ground img{width:100%;height:auto}
+.mv-copy{position:relative;z-index:3;margin-top:-2px;padding:4px 0 64px;text-align:center}
+.mv-ctrl{display:flex;justify-content:center;align-items:center;gap:4px;margin-bottom:18px}
+.dot{width:32px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cream);opacity:.35;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.dot[aria-current="true"]::before{opacity:1;transform:scale(1.2)}
+.pp{width:44px;height:44px;border-radius:50%;border:1px solid rgba(235,230,227,.45);background:none;color:var(--cream);display:grid;place-items:center;cursor:pointer;margin-left:8px;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.pp svg{width:14px;height:14px}
+@media (hover:hover){.pp:hover{background:var(--cream);color:var(--forest)}}
+.mv-copy h1{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;font-weight:700}
+.mv-copy h1 span{display:inline-block;background:var(--bark);color:#fff;border-radius:18px;padding:8px 30px 10px;font-size:clamp(26px,3vw,44px);line-height:1.4;letter-spacing:.08em;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.sp-br{display:none}
+.mv-copy h1 span+span{font-size:clamp(19px,2.1vw,30px);background:var(--leaf)}
+.mv-lead{margin:26px auto 30px;max-width:34em;font-size:16px;line-height:2.1;color:rgba(255,255,255,.92)}
+.mv-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.mv-btns .btn{min-height:56px;padding:0 26px 0 32px;font-size:16px}
+.mv-btns .btn:not(.btn--ghost){--bg:var(--cream);--bg-h:#fff;--fg:var(--forest);--sh:rgba(0,0,0,.25)}
+
+/* ---------- 生産者の声（信頼の帯） ---------- */
+.voice{background:var(--forest);color:#fff;padding:40px 0 clamp(130px,19vw,300px)}
+.voice-in{display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:32px;padding:32px 0;border-top:1px solid rgba(235,230,227,.2);border-bottom:1px solid rgba(235,230,227,.2)}
+.voice-face{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--cream)}
+.voice blockquote{margin:0}
+.voice blockquote p{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.9}
+.voice cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--on-dark-label)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.facts div{padding:4px 12px;border-left:1px solid rgba(235,230,227,.25);text-align:center}
+.facts dt{font-size:13px;line-height:1.5;color:var(--on-dark-label)}
+.facts dd{margin:0 0 4px;font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:.04em;line-height:1.2}
+.facts div{display:flex;flex-direction:column}.facts dd{order:-1}
+.sample{margin:12px 0 0;font-size:13px;color:var(--on-dark-label);text-align:right}
+
+/* ---------- 大切にしていること：絵地図。イラストが主役で、文章は絵の中の卵形ブロックに入れる
+   yachiyo-egg.com/feature の実測：1046px幅の中に卵形の文章ブロック（番号18px・見出し22px・本文18px/1.6・幅約209px）をジグザグに絶対配置し、
+   横に場面のイラスト（約200×220）を置いて、足あとの道でつなぐ ---------- */
+.concept{position:relative;padding:0 0 110px}
+.concept>.wave{position:absolute;left:0;bottom:calc(100% - 1px)}
+.map-wrap{position:relative;border-radius:64px;background:var(--tex-paper),var(--paper);padding:clamp(28px,4vw,56px) clamp(20px,3.6vw,48px);color:var(--ink);box-shadow:0 24px 60px rgba(38,25,13,.18)}
+.map{position:relative;aspect-ratio:1100/1180;max-width:1100px;margin:0 auto}
+.map-road{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map-steps{display:contents;list-style:none}
+.vg{position:absolute;height:auto;z-index:1}
+.blob{position:absolute;z-index:2;padding:50px 56px 48px;background:#fbf7ef;border-radius:52% 48% 46% 54% / 56% 50% 50% 44%;box-shadow:0 10px 24px rgba(38,25,13,.08)}
+.blob::before{content:"";position:absolute;inset:10px;border-radius:inherit;border:2px dashed var(--c);opacity:.5;pointer-events:none}
+.blob .no{display:block;font-size:18px;font-weight:700;letter-spacing:.1em;color:var(--c)}
+.blob h3{margin:2px 0 10px;font-size:22px;letter-spacing:.08em;color:var(--c)}
+.blob p{margin:0;font-size:16px;line-height:1.85}
+.s1 .vg{left:1%;top:1%;width:44%} .s1 .blob{left:54%;top:4%;width:36%;rotate:2deg}
+.s2 .vg{left:55%;top:28%;width:35%} .s2 .blob{left:6%;top:29%;width:37%;rotate:-2.5deg;border-radius:48% 52% 54% 46% / 50% 56% 44% 50%}
+.s3 .vg{left:7%;top:54%;width:33%} .s3 .blob{left:53%;top:54.5%;width:37%;rotate:2.5deg}
+.s4 .vg{left:59%;top:79%;width:27%} .s4 .blob{left:7%;top:79%;width:37%;rotate:-2deg;border-radius:48% 52% 54% 46% / 50% 56% 44% 50%}
+.map-return{position:absolute;z-index:2;right:-1.2%;top:30%;writing-mode:vertical-rl;font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--soilD,#6b4f37);background:var(--paper);padding:14px 6px;border-radius:999px}
+.map-more{text-align:center;margin-top:40px}
+.map-loop{display:none;justify-content:center;align-items:center;gap:10px;margin:0 auto;padding:10px 20px;border:2px dashed #b9997a;border-radius:999px;font-weight:700;font-size:15px;color:#6b4f37}
+.map-loop img{width:32px}
+@media (hover:hover){.blob{transition:rotate .6s var(--ease),translate .6s var(--ease)}.blob:hover{rotate:0deg;translate:0 -4px}}
+
+/* ---------- 商品 ---------- */
+.products{position:relative;padding:clamp(130px,17vw,260px) 0 140px}
+.products>.wave{position:absolute;left:0;top:-1px}
+.p-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,6vw,86px);margin:0;padding:0;list-style:none}
+.p-card{display:flex;flex-direction:column}
+.p-card .ph{aspect-ratio:1/1}
+.p-card h3{margin:22px 0 12px;font-size:24px;line-height:1.4;letter-spacing:.04em}
+.p-card p{margin:0 0 20px;font-size:16px;line-height:1.8;color:var(--ink2);flex:1}
+.price{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(38,25,13,.15)}
+.price b{font-size:28px;letter-spacing:.02em;white-space:nowrap}
+.price small{font-size:14px;margin-left:4px}
+.scroller-nav{display:none}
+
+/* ---------- 山と空のイラスト + 緑のセクション ---------- */
+.hills{position:relative;margin-top:-40px;line-height:0}
+.hills img{width:100%;height:auto}
+.forest{background:var(--forest);padding:40px 0 60px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,5vw,96px);margin:0;padding:0;list-style:none}
+.act .frame{position:relative;margin:0 30px 40px 0}
+.act .frame::before{content:"";position:absolute;inset:-22px -30px -26px 40px;border-radius:var(--r);background:var(--b,var(--leaf));transform:rotate(6deg);transition:transform .7s var(--ease)}
+.act:nth-child(2) .frame::before{--b:var(--soil-l)} .act:nth-child(3) .frame::before{--b:var(--sun)}
+.act .ph{position:relative;z-index:1;aspect-ratio:310/210}
+.act h3{margin:0 0 14px;font-size:24px;letter-spacing:.06em}
+.act p{margin:0 0 18px;font-size:16px;line-height:1.8}
+@media (hover:hover){.act:hover .frame::before{transform:rotate(3deg)}}
+.reports{margin-top:clamp(100px,12vw,180px)}
+.r-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:0;padding:0;list-style:none}
+.r-item .ph{aspect-ratio:330/210}
+.r-item .tag{position:absolute;left:0;top:calc((100%) * 0);}
+.r-meta{display:flex;align-items:center;gap:12px;margin-top:18px}
+.pill{display:inline-block;border-radius:999px;padding:3px 14px;font-size:13px;letter-spacing:.06em;background:var(--tag);color:var(--ink);line-height:1.7}
+.r-item time{font-size:15px;color:var(--on-dark-label);letter-spacing:.06em}
+.r-item h3{margin:8px 0 0;font-size:17px;font-weight:500;line-height:1.6}
+
+/* ---------- お知らせ（行で並べる） ---------- */
+.news{position:relative;padding:clamp(120px,12vw,180px) 0 40px}
+.news>.wave{position:absolute;left:0;top:-1px}
+.n-list{max-width:980px;margin:0 auto;padding:0;list-style:none;border-top:1px dashed rgba(122,90,62,.5)}
+.n-row{display:grid;grid-template-columns:200px minmax(0,1fr) 44px;gap:32px;align-items:center;padding:24px 8px;border-bottom:1px dashed rgba(122,90,62,.5);border-radius:0}
+.n-row .ph{aspect-ratio:200/128;border-radius:20px}
+.n-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.n-meta time{font-size:15px;color:var(--date);letter-spacing:.06em}
+.n-row h3{margin:8px 0 0;font-size:19px;font-weight:500;line-height:1.7}
+.n-arw{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(92,66,43,.4);color:var(--bark);transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.n-arw svg{width:18px;height:18px}
+@media (hover:hover){.n-row:hover .n-arw{background:var(--bark);color:#fff;transform:translateX(4px)}}
+
+/* ---------- Instagram ---------- */
+.insta{padding:clamp(80px,9vw,120px) 0 0}
+.ig-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.ig-grid a{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden}
+.ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ig-grid a::after{content:"";position:absolute;inset:0;background:rgba(38,25,13,.35) url(svg/insta.svg) center/32px no-repeat;opacity:0;transition:opacity .4s var(--ease)}
+@media (hover:hover){.ig-grid a:hover img{transform:scale(1.06)}.ig-grid a:hover::after{opacity:1}}
+.ig-handle{display:block;margin-top:8px;font-size:15px;color:var(--date)}
+
+/* ---------- お問い合わせ ---------- */
+.contact{position:relative;background:var(--soil);padding:20px 0 clamp(120px,15vw,230px);margin-top:280px}
+.contact>.wave{position:absolute;left:0;bottom:calc(100% - 1px)}
+.contact .leaf-a{position:absolute;width:150px;bottom:calc(100% + 60px);right:14%;transform-origin:30% 100%;animation:sway 8s ease-in-out infinite}
+.contact .leaf-b{position:absolute;width:140px;bottom:calc(100% - 40px);left:10%;transform-origin:70% 100%;animation:sway2 9s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:scaleX(-1) rotate(-3deg)}50%{transform:scaleX(-1) rotate(3deg)}}
+.c-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}
+.c-card{border:2px solid rgba(255,255,255,.7);border-radius:40px;padding:48px 32px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:border-color .4s var(--ease),background-color .4s var(--ease)}
+@media (hover:hover){.c-card:hover{border-color:#fff;background:rgba(255,255,255,.05)}}
+.c-card h3{margin:0;font-size:30px;font-weight:500;letter-spacing:.08em}
+.c-card p{margin:22px 0 32px;font-size:18px;line-height:1.7;flex:1}
+.c-card .btn{min-width:min(100%,400px);min-height:72px;font-size:20px}
+.tel{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:48px}
+.tel a{display:flex;align-items:center;gap:16px;font-size:clamp(32px,3.6vw,52px);font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.tel a img{width:40px;height:50px;filter:brightness(0) invert(1)}
+.tel p{margin:0;font-weight:700;font-size:18px;line-height:1.6}
+
+/* ---------- フッター ---------- */
+.ftr{position:relative;background:var(--bark);color:var(--cream);padding:40px 0 24px}
+.ftr>.wave{position:absolute;left:0;bottom:calc(100% - 1px)}
+.f-grid{display:grid;grid-template-columns:240px repeat(3,minmax(0,1fr));gap:60px}
+.f-brand>img{width:196px;margin-bottom:14px}
+.f-slogan{margin:0 0 18px;font-size:15px;letter-spacing:.1em;opacity:.9}
+.f-brand p{margin:0;padding-top:16px;border-top:1px solid rgba(235,230,227,.5);font-size:17px;line-height:2}
+.sns{display:flex;gap:12px;margin-top:24px}
+.sns a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;transition:background-color .3s var(--ease)}
+.sns img{width:28px;height:28px}
+@media (hover:hover){.sns a:hover{background:rgba(255,255,255,.12)}}
+.f-col h2{margin:0;padding-bottom:20px;border-bottom:2px solid rgba(235,230,227,.8);font-size:19px;font-weight:500;letter-spacing:.08em}
+.f-col ul,.f-col dl{margin:0;padding:0;list-style:none}
+.f-col li a{display:flex;align-items:center;gap:16px;min-height:60px;border-bottom:1px dashed rgba(235,230,227,.45);font-size:15px;transition:color .3s var(--ease)}
+.f-col li a::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;rotate:45deg;flex:none;transition:transform .35s var(--ease)}
+@media (hover:hover){.f-col li a:hover{color:#fff}.f-col li a:hover::before{transform:translate(3px,-3px)}}
+.f-col dl div{padding:14px 0;border-bottom:1px dashed rgba(235,230,227,.45);font-size:15px}
+.f-col dt{font-size:13px;opacity:.85}.f-col dd{margin:4px 0 0}
+.copy{margin:56px 0 0;padding-top:20px;border-top:1px solid rgba(235,230,227,.6);text-align:right;font-size:13px}
+
+/* ---------- SPメニュー ---------- */
+.drawer{position:fixed;inset:0;z-index:60;background:var(--cream);display:flex;flex-direction:column;padding:150px 24px 0;overflow:auto;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility .4s}
+.drawer.open{visibility:visible;opacity:1}
+.drawer ul{margin:0;padding:0;list-style:none}
+.drawer li{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i) * 50ms)}
+.drawer.open li{opacity:1;transform:none}
+.drawer li a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:60px;padding:14px 4px;border-bottom:1px dashed rgba(138,106,78,.6);font-size:18px;font-weight:700}
+.drawer li a small{font-size:12px;letter-spacing:.1em;color:var(--date)}
+.drawer .btn{margin-top:28px;width:100%}
+.drawer-art{margin-top:auto;padding-top:40px;line-height:0}
+
+/* ---------- SP下端の導線 ---------- */
+.sp-bar{display:none}
+
+/* ---------- 出現 ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.stg>*{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.stg.in>*{opacity:1;transform:none}
+
+/* =================== タブレット =================== */
+@media (max-width:1180px){
+  .gnav{display:none}
+  .menu-btn{display:grid}
+  .voice-in{grid-template-columns:auto minmax(0,1fr)}
+  .facts{grid-column:1/-1}
+  .f-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ig-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* =================== スマホ（Figma 393px） =================== */
+@media (max-width:1023px){
+  .map{aspect-ratio:auto;max-width:560px;display:flex;flex-direction:column;gap:0}
+  .map-road,.map-return{display:none}
+  .st{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:56px}
+  .st:not(:last-of-type)::after{content:"";position:absolute;left:50%;bottom:6px;height:40px;border-left:3px dotted #b9997a}
+  .vg,.blob{position:relative;left:auto!important;top:auto!important;rotate:0deg!important}
+  .vg{width:min(78%,360px)!important;margin-bottom:-14px}
+  .s4 .vg{width:min(56%,250px)!important}
+  .blob{width:100%!important;padding:40px 34px 36px;border-radius:56px 64px 58px 68px / 60px 56px 64px 58px!important}
+  .map-loop{display:flex!important}
+}
+@media (max-width:767px){
+  body{font-size:15px}
+  html{scroll-padding-top:90px}
+  .logo{padding:10px 22px 12px 10px;border-bottom-right-radius:30px}
+  .logo img{width:130px}
+  .hdr.is-compact .logo{padding:8px 12px 10px 8px}
+  .hdr.is-compact .logo img{width:112px}
+  .hact,.hdr.is-compact .hact{margin:14px 14px 0 0;gap:10px}
+  .sq{width:60px;height:60px;border-radius:18px;font-size:0;gap:2px}
+  .sq small{font-size:12px}
+  .sq svg{width:34px;height:26px}
+  .hcta{display:none}
+  .hdr.is-compact .sq-contact{opacity:1;visibility:visible;transform:none}
+  .hero{padding-top:96px}
+  .hero{--sw:80vw;--sh:calc(var(--sw) * 0.82);--gap:12px}
+  .mv-sun{width:64px;top:-40px;right:4vw}
+  .mv-cloud.c1{width:110px;left:-20px;top:-14px}
+  .mv-cloud.c2{display:none}
+  .mv-ground{margin-top:calc(var(--sh) * -0.035)}
+  .mv-copy{padding:0 20px 44px}
+  .mv-ctrl{margin-bottom:10px}
+  .mv-copy h1{gap:10px}
+  .sp-br{display:inline}
+  .mv-copy h1 span{font-size:clamp(18px,5.4vw,24px);padding:6px 16px 8px;border-radius:14px}
+.mv-copy h1 span+span{font-size:17px}
+  .mv-lead{margin:18px auto 0;font-size:14.5px;line-height:2}
+  .mv-btns{display:none}
+  .voice{padding:40px 0 130px}
+  .voice-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;padding:28px 0}
+  .voice-face{width:104px;height:104px}
+  .facts{width:100%}.facts div{padding:4px 6px}.facts dt{font-size:12px}
+  .products{padding-bottom:100px}
+  .scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;padding:6px 0;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .scroller::-webkit-scrollbar{display:none}
+  .scroller>li{flex:0 0 84%;scroll-snap-align:start}
+  .scroller-nav{display:flex;justify-content:center;gap:16px;margin-top:20px}
+  .scroller-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--bark);background:transparent;color:var(--bark);display:grid;place-items:center;cursor:pointer;transition:opacity .3s}
+  .scroller-nav button:disabled{opacity:.3;cursor:default}
+  .on-forest .scroller-nav button{border-color:var(--cream);color:var(--cream)}
+  .scroller-nav svg{width:20px;height:20px}
+  .p-card h3{font-size:20px}.price b{font-size:24px}
+  .acts{grid-template-columns:1fr;gap:64px}
+  .act .frame{margin:24px 36px 36px 10px}
+  .n-row{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:18px 0}
+  .n-row .ph{border-radius:14px}
+  .n-row h3{font-size:16px;margin-top:4px}
+  .n-arw{display:none}
+  .ig-grid{gap:8px}.ig-grid a{border-radius:14px}
+  .contact{margin-top:170px}
+  .contact .leaf-a{width:80px}.contact .leaf-b{width:70px}
+  .c-cards{grid-template-columns:1fr;gap:28px}
+  .c-card{padding:36px 20px 28px;border-radius:32px}
+  .c-card h3{font-size:24px}.c-card p{font-size:15px}
+  .c-card .btn{min-height:62px;font-size:16px;min-width:100%;padding:0 20px;gap:10px}
+  .f-grid{grid-template-columns:1fr;gap:40px}
+  .copy{text-align:center}
+  .ftr{padding-bottom:110px}
+  .sp-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(235,230,227,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -6px 20px rgba(38,25,13,.08);transform:translateY(110%);transition:transform .5s var(--ease)}
+  .sp-bar.show{transform:none}
+  .sp-bar .btn{min-height:50px;padding:0 12px;font-size:15px;gap:8px}
+}
+.menu-btn{place-items:center;align-content:center;gap:6px}
+.menu-btn .bars{position:relative;width:28px;height:14px}
+.menu-btn .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--bark);transition:transform .4s var(--ease),top .4s var(--ease),opacity .2s}
+.menu-btn .bars i:nth-child(1){top:0}.menu-btn .bars i:nth-child(2){top:6px}.menu-btn .bars i:nth-child(3){top:12px}
+.menu-open .menu-btn .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+.menu-open .menu-btn .bars i:nth-child(2){opacity:0}
+.menu-open .menu-btn .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+/* テクスチャ：実測した yachiyo（濃い面 lumStd 1.0〜1.6）と kurkku（生成り 3.8）に合わせ、点の粒ではなく、ぼかした紙の繊維にする。写真には掛けない */
+:root{--tex-paper:url(img/tex-paper.png) 0 0/256px 256px repeat;--tex-deep:url(img/tex-deep.png) 0 0/256px 256px repeat;--tex:var(--tex-deep)}
+body{background:var(--tex-paper),var(--cream)}
+.voice,.forest,.mv-copy{background:var(--tex-deep),var(--forest)}
+.concept,.contact{background:var(--tex-deep),var(--soil)}
+.ftr,.logo{background:var(--tex-deep),var(--bark)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}.rv,.stg>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="wv" d="M623.98 174.27C363.34 255.1 99.39 207.95 0 174.27L0 270L1512 270L1512 150.83C1033.1 -148.64 949.77 73.24 623.98 174.27Z"/>
+    <symbol id="arw" viewBox="0 0 24 24"><path d="M3 12h17M14 5.5 20.5 12 14 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mail" viewBox="0 0 58 44"><rect x="1.5" y="1.5" width="55" height="41" rx="3" fill="currentColor"/><path d="M3 4l26 21L55 4M3 41l19-17M55 41 36 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="pause" viewBox="0 0 14 14"><path d="M3 1.5v11M11 1.5v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 14 14"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="つちのわ トップへ"><img src="svg/logo-tsuchinowa.svg" alt="つちのわ TSUCHINOWA" width="274" height="118"></a>
+  <nav class="gnav" aria-label="メインメニュー">
+    <ul>
+      <li><a href="#about">私たちについて<small>About us</small></a></li>
+      <li><a href="#products">商品紹介<small>Products</small></a></li>
+      <li><a href="#community">取り組み・活動<small>Our Initiatives</small></a></li>
+      <li><a href="#report">はたけのこと<small>Farm Journal</small></a></li>
+      <li><a href="#news">お知らせ<small>News</small></a></li>
+    </ul>
+  </nav>
+  <div class="hact">
+    <a class="sq sq-contact" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>お問い合わせ<small>Contact</small></a>
+    <a class="btn btn--sm hcta" href="#contact" tabindex="-1">お問い合わせ<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a>
+    <button class="sq menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><small id="menuLbl">Menu</small></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav aria-label="スマホメニュー">
+    <ul>
+      <li style="--i:0"><a href="#about">私たちについて<small>About us</small></a></li>
+      <li style="--i:1"><a href="#products">商品紹介<small>Products</small></a></li>
+      <li style="--i:2"><a href="#community">取り組み・活動<small>Our Initiatives</small></a></li>
+      <li style="--i:3"><a href="#report">はたけのこと<small>Farm Journal</small></a></li>
+      <li style="--i:4"><a href="#news">お知らせ<small>News</small></a></li>
+    </ul>
+    <a class="btn" href="#contact">お問い合わせ<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a>
+  </nav>
+  <div class="drawer-art"><img src="svg/il2-hills.svg" alt="" width="1512" height="240"></div>
+</div>
+
+<main id="main">
+  <span id="top"></span>
+  <!-- ヒーロー -->
+  <section class="hero" id="hero" aria-roledescription="カルーセル" aria-label="メインビジュアル">
+    <div class="mv" id="mv">
+      <div class="mv-track" id="mvTrack">
+        <div class="mv-slide" role="group" aria-roledescription="スライド" aria-label="1 / 3"><img src="img/hero-couple.jpg" alt="畑で野菜を収穫する生産者の夫婦" width="1800" height="1200" fetchpriority="high"></div>
+        <div class="mv-slide" role="group" aria-roledescription="スライド" aria-label="2 / 3"><img src="img/hero-potato.jpg" alt="掘りたてのじゃがいもが並ぶ畑" width="1280" height="853"></div>
+        <div class="mv-slide" role="group" aria-roledescription="スライド" aria-label="3 / 3"><img src="img/hero-hand.jpg" alt="畑で土に触れる手" width="1800" height="1200"></div>
+      </div>
+      <img class="mv-sun" src="svg/il2-sun.svg" alt="" width="140" height="140">
+      <img class="mv-cloud c1" src="svg/il2-cloud1.svg" alt="" width="220" height="90">
+      <img class="mv-cloud c2" src="svg/il2-cloud2.svg" alt="" width="160" height="70">
+    </div>
+    <div class="mv-ground" aria-hidden="true"><img src="svg/il2-hills.svg" alt="" width="1512" height="240"></div>
+    <div class="mv-copy on-forest">
+      <div class="mv-ctrl" id="mvCtrl">
+        <button class="dot" type="button" aria-label="1枚目の写真を表示"></button>
+        <button class="dot" type="button" aria-label="2枚目の写真を表示"></button>
+        <button class="dot" type="button" aria-label="3枚目の写真を表示"></button>
+        <button class="pp" id="pp" type="button" aria-label="スライドを一時停止"><svg><use href="#pause"/></svg></button>
+      </div>
+      <h1><span>土と人をつなぐ<br class="sp-br">物語が始まる。</span><span>畑からあなたの食卓へ。</span></h1>
+      <p class="mv-lead">土を育て、人とつながり、食卓へ届け、また土へ還す。<br>つちのわは、信州の畑から循環する農業を届けています。</p>
+      <div class="mv-btns">
+        <a class="btn" href="#products">旬の商品を見る<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a>
+        <a class="btn btn--ghost" href="#about">私たちについて</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生産者の声 -->
+  <section class="voice on-forest" aria-label="生産者の声">
+    <div class="wrap rv">
+      <div class="voice-in">
+        <img class="voice-face" src="img/voice-couple.jpg" alt="つちのわの生産者夫婦" width="132" height="132" loading="lazy">
+        <blockquote>
+          <p>「土が元気になると、野菜の味が変わるんです。その変化を、食べる人にも一緒に見てほしい。」</p>
+          <cite>つちのわ 生産者・長野県○○市の畑から</cite>
+        </blockquote>
+        <dl class="facts">
+          <div><dt>化学肥料・農薬の使用</dt><dd>0</dd></div>
+          <div><dt>提携する地域の農家・飲食店</dt><dd>12軒</dd></div>
+          <div><dt>から続ける土づくり</dt><dd>2020年</dd></div>
+        </dl>
+      </div>
+      <p class="sample">※数値は掲載イメージ（サンプル）です。認証マークや掲載実績があれば、ここに並べます。</p>
+    </div>
+  </section>
+
+  <!-- 大切にしていること -->
+  <section class="concept on-soil" id="about">
+    <div class="wave" aria-hidden="true" style="height:clamp(90px,17.8vw,270px);--c:#8a6a4e"></div>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>私たちが大切にしていること</h2>
+        <span class="en">Our Vision</span>
+        <p>土から生まれ、食卓へ届き、また土へ還る。<br>命をつなぐ、循環の農業を育てています。</p>
+      </div>
+      <div class="map-wrap rv">
+        <div class="map">
+          <svg class="map-road" viewBox="0 0 1100 1180" aria-hidden="true">
+            <defs><filter id="rd" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+            <path filter="url(#rd)" d="M150 120 C420 110 600 300 800 430 C1000 560 420 560 270 740 C120 920 620 940 820 1060" stroke="#e4d6c1" stroke-width="58" stroke-linecap="round" fill="none"/>
+            <path d="M890 1100 C1000 1100 1070 1040 1070 900 V140 C1070 60 1030 22 950 22 H520" stroke="#b9997a" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/>
+            <path d="M536 8 L516 22 L536 36" stroke="#b9997a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <ol class="map-steps" aria-label="つちのわの循環">
+          <li class="st s1" style="--c:#335d42"><img class="vg" src="svg/il3-field.svg" alt="畝に芽が並ぶ畑と、耕す人" width="486" height="196" loading="lazy"><div class="blob"><span class="no">01</span><h3>土を育てる</h3><p>化学肥料・農薬への依存を減らし、微生物が豊かな土を育てます。</p></div></li>
+          <li class="st s2" style="--c:#a95f3d"><img class="vg" src="svg/il3-market.svg" alt="野菜が並ぶマルシェで、生産者からお客さまへ手渡す様子" width="300" height="170" loading="lazy"><div class="blob"><span class="no">02</span><h3>人をつなぐ</h3><p>畑やマルシェで、生産者・消費者・地域が顔の見える関係をつくります。</p></div></li>
+          <li class="st s3" style="--c:#5f7190"><img class="vg" src="svg/il3-table.svg" alt="採れたての野菜が並ぶ食卓を囲む二人" width="232" height="150" loading="lazy"><div class="blob"><span class="no">03</span><h3>食卓へ届く</h3><p>採れたての野菜を、おいしさとともに食卓へ届けます。</p></div></li>
+          <li class="st s4" style="--c:#6b4f37"><img class="vg" src="svg/il3-compost.svg" alt="野菜くずを堆肥にする木箱と、ミミズと芽" width="210" height="150" loading="lazy"><div class="blob"><span class="no">04</span><h3>土へ還す</h3><p>食べ終えたものを堆肥にして土へ還し、また土を育てるところへ。</p></div></li>
+          </ol>
+          <div class="map-return" aria-hidden="true">また土へ還り、はじまりへ</div>
+        </div>
+        <p class="map-loop"><img src="svg/il2-sprout.svg" alt="">そしてまた、土を育てるところへ。</p>
+      </div>
+      <div class="map-more"><a class="btn btn--ghost" href="#community" style="--fill:var(--cream);--fg:var(--cream);--fg-h:var(--bark)">取り組みを詳しく見る<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- 商品 -->
+  <section class="products" id="products">
+    <div class="wave flipxy" aria-hidden="true" style="height:clamp(80px,14vw,210px);--c:#8a6a4e"></div>
+    <div class="wrap">
+      <div class="sec-head rv"><h2>旬の味を、そのままお届け。</h2><span class="en">Seasonal Picks</span></div>
+      <ul class="p-list scroller stg" id="pList">
+        <li class="card p-card" style="--i:0"><div class="ph"><img src="img/p-veg.jpg" alt="" width="1000" height="1000" loading="lazy"></div>
+          <h3><a class="stretch" href="#contact"><span class="u-line">秋の彩り野菜セット</span></a></h3>
+          <p>信州の高原で育った秋野菜の詰め合わせ。さつまいも、にんじん、かぶ、里芋など、甘みと香りがぎゅっと詰まった季節限定セットです。収穫後すぐに発送します。</p>
+          <div class="price"><b>￥2,850<small>(税込)</small></b><span class="btn btn--ghost btn--sm" aria-hidden="true">詳しく見る<svg class="arw"><use href="#arw"/></svg></span></div></li>
+        <li class="card p-card" style="--i:1"><div class="ph"><img src="img/p-jam.jpg" alt="" width="1000" height="1000" loading="lazy"></div>
+          <h3><a class="stretch" href="#contact"><span class="u-line">信州りんごジャム</span></a></h3>
+          <p>完熟りんごをその日のうちに煮詰め、砂糖控えめで仕上げたやさしい甘さ。パンだけでなく、ヨーグルトやお菓子にもぴったりです。</p>
+          <div class="price"><b>￥1,080<small>(税込)</small></b><span class="btn btn--ghost btn--sm" aria-hidden="true">詳しく見る<svg class="arw"><use href="#arw"/></svg></span></div></li>
+        <li class="card p-card" style="--i:2"><div class="ph"><img src="img/p-pickles.jpg" alt="" width="1000" height="1000" loading="lazy"></div>
+          <h3><a class="stretch" href="#contact"><span class="u-line">ハーブピクルス</span></a></h3>
+          <p>摘みたてのローズマリーと季節野菜を使った手づくりピクルス。保存料・着色料不使用で、素材の色と香りをそのまま楽しめます。</p>
+          <div class="price"><b>￥950<small>(税込)</small></b><span class="btn btn--ghost btn--sm" aria-hidden="true">詳しく見る<svg class="arw"><use href="#arw"/></svg></span></div></li>
+      </ul>
+      <div class="scroller-nav" data-for="pList"><button type="button" data-d="-1" aria-label="前の商品"><svg style="rotate:180deg"><use href="#arw"/></svg></button><button type="button" data-d="1" aria-label="次の商品"><svg><use href="#arw"/></svg></button></div>
+      <div class="btn-row"><a class="btn" href="#contact">すべての商品を見る<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a></div>
+    </div>
+  </section>
+
+  <div class="hills" aria-hidden="true"><img src="svg/il2-hills.svg" alt="" width="1512" height="240"></div>
+
+  <div class="forest on-forest">
+    <section class="wrap" id="community">
+      <div class="sec-head rv">
+        <h2>地域とともに育つ、やさしい農業。</h2>
+        <span class="en">Community</span>
+        <p>つちのわでは「自然に負担をかけない農業」をテーマに、土づくりから出荷まで、持続可能な方法を大切にしています。</p>
+      </div>
+      <ul class="acts stg">
+        <li class="act card" style="--i:0"><div class="frame"><div class="ph"><img src="img/a-sprout.jpg" alt="" width="942" height="1000" loading="lazy"></div></div>
+          <h3>無農薬・有機栽培</h3><p>化学肥料や農薬に頼らず、堆肥や草木灰を使った有機農法を実践。微生物の力で健康な土を育てています。</p><a class="more stretch" href="#contact"><span class="ic"><svg><use href="#arw"/></svg></span><span class="t">栽培について</span></a></li>
+        <li class="act card" style="--i:1"><div class="frame"><div class="ph"><img src="img/a-soil.jpg" alt="" width="667" height="1000" loading="lazy"></div></div>
+          <h3>資源循環の工夫</h3><p>地元飲食店の生ごみ・コーヒーかすを堆肥化。野菜を収穫した後の残渣も再び土へ戻しています。</p><a class="more stretch" href="#contact"><span class="ic"><svg><use href="#arw"/></svg></span><span class="t">循環の仕組み</span></a></li>
+        <li class="act card" style="--i:2"><div class="frame"><div class="ph"><img src="img/a-team.jpg" alt="" width="1000" height="667" loading="lazy"></div></div>
+          <h3>地域との連携</h3><p>学校への食育プログラム提供、地域イベント出店、子ども食堂への寄付を継続的に実施しています。</p><a class="more stretch" href="#contact"><span class="ic"><svg><use href="#arw"/></svg></span><span class="t">連携・協業について</span></a></li>
+      </ul>
+    </section>
+
+    <section class="wrap reports" id="report">
+      <div class="sec-head rv">
+        <h2>はたけからのたより</h2>
+        <span class="en">Farm Report</span>
+        <p>毎日の小さな変化が、わたしたちの宝もの。<br>畑の四季を、写真とともにお届けします。</p>
+      </div>
+      <ul class="r-list scroller stg" id="rList">
+        <li class="r-item card" style="--i:0"><div class="ph"><img src="img/r-pumpkin.jpg" alt="" width="1000" height="666" loading="lazy"></div><div class="r-meta"><span class="pill">はたけレポート</span><time datetime="2026-10-01">2026.10.01</time></div><h3><a class="stretch" href="#report"><span class="u-line">秋の収穫、はじまりました。</span></a></h3></li>
+        <li class="r-item card" style="--i:1"><div class="ph"><img src="img/r-kids.jpg" alt="" width="1000" height="627" loading="lazy"></div><div class="r-meta"><span class="pill">地域・食育</span><time datetime="2026-09-10">2026.09.10</time></div><h3><a class="stretch" href="#report"><span class="u-line">地域の小学生が見学に来てくれました。</span></a></h3></li>
+        <li class="r-item card" style="--i:2"><div class="ph"><img src="img/r-field.jpg" alt="" width="1000" height="667" loading="lazy"></div><div class="r-meta"><span class="pill">はたけレポート</span><time datetime="2026-08-25">2026.08.25</time></div><h3><a class="stretch" href="#report"><span class="u-line">台風後の畑を見守る。</span></a></h3></li>
+      </ul>
+      <div class="scroller-nav" data-for="rList"><button type="button" data-d="-1" aria-label="前のレポート"><svg style="rotate:180deg"><use href="#arw"/></svg></button><button type="button" data-d="1" aria-label="次のレポート"><svg><use href="#arw"/></svg></button></div>
+      <div class="btn-row"><a class="btn btn--ghost" href="#report">すべてのレポートを見る<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a></div>
+    </section>
+  </div>
+
+  <!-- お知らせ -->
+  <section class="news" id="news">
+    <div class="wave flipy" aria-hidden="true" style="height:clamp(60px,11vw,170px);--c:#143b21"></div>
+    <div class="wrap">
+      <div class="sec-head rv"><h2>お知らせ</h2><span class="en">News</span></div>
+      <ul class="n-list stg">
+        <li class="card" style="--i:0"><a class="n-row" href="#news"><div class="ph"><img src="img/n-farm.jpg" alt="" width="1000" height="667" loading="lazy"></div><div><div class="n-meta"><time datetime="2026-11-20">2026.11.20</time><span class="pill">営業案内</span></div><h3><span class="u-line">年末年始の営業について</span></h3></div><span class="n-arw" aria-hidden="true"><svg><use href="#arw"/></svg></span></a></li>
+        <li class="card" style="--i:1"><a class="n-row" href="#news"><div class="ph"><img src="img/n-veg.jpg" alt="" width="667" height="1000" loading="lazy"></div><div><div class="n-meta"><time datetime="2026-09-20">2026.09.20</time><span class="pill">商品</span></div><h3><span class="u-line">「秋の彩り野菜セット」販売開始のお知らせ</span></h3></div><span class="n-arw" aria-hidden="true"><svg><use href="#arw"/></svg></span></a></li>
+      </ul>
+      <div class="btn-row"><a class="more" href="#news"><span class="ic"><svg><use href="#arw"/></svg></span><span class="t">お知らせ一覧</span></a></div>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section class="insta" aria-labelledby="igTitle">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 id="igTitle">畑の毎日を、Instagramで。</h2><span class="en">Instagram</span><span class="ig-handle">@tsuchinowa（サンプル）</span></div>
+      <ul class="ig-grid stg">
+        <li style="--i:0"><a href="#" aria-label="Instagramの投稿：秋の食卓"><img src="img/cy-table.jpg" alt="" width="1000" height="1000" loading="lazy"></a></li>
+        <li style="--i:1"><a href="#" aria-label="Instagramの投稿：かぼちゃの収穫"><img src="img/r-pumpkin.jpg" alt="" width="1000" height="666" loading="lazy"></a></li>
+        <li style="--i:2"><a href="#" aria-label="Instagramの投稿：芽が出ました"><img src="img/a-sprout.jpg" alt="" width="942" height="1000" loading="lazy"></a></li>
+        <li style="--i:3"><a href="#" aria-label="Instagramの投稿：採れたて野菜"><img src="img/n-veg.jpg" alt="" width="667" height="1000" loading="lazy"></a></li>
+        <li style="--i:4"><a href="#" aria-label="Instagramの投稿：マルシェにて"><img src="img/cy-soil.jpg" alt="" width="1000" height="1000" loading="lazy"></a></li>
+        <li style="--i:5"><a href="#" aria-label="Instagramの投稿：仲間たちと"><img src="img/a-team.jpg" alt="" width="1000" height="667" loading="lazy"></a></li>
+      </ul>
+      <div class="btn-row"><a class="btn btn--ghost" href="#">Instagramをフォロー<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a></div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="contact on-soil" id="contact">
+    <div class="wave" aria-hidden="true" style="height:clamp(90px,17.8vw,270px);--c:#8a6a4e"></div>
+    <img class="leaf-a" src="svg/il2-sprout.svg" alt="" width="160" height="150">
+    <img class="leaf-b" src="svg/il2-sprout.svg" alt="" width="160" height="150">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>お問い合わせ</h2><span class="en">Contact</span>
+        <p>商品購入のご相談から、研修・協業のご依頼まで、<br>お気軽にご連絡ください。</p>
+      </div>
+      <div class="c-cards stg">
+        <div class="c-card" style="--i:0"><h3>個人のお客様へ</h3><p>商品についてのご質問や<br>ご購入のご相談はこちら</p><a class="btn" href="#contact">お問い合わせフォームへ<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a></div>
+        <div class="c-card" style="--i:1"><h3>法人・協業の方へ</h3><p>堆肥・資材のご相談、研修・コンサル、<br>協業のご依頼はこちら</p><a class="btn btn--leaf" href="#contact">お問い合わせフォームへ<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a></div>
+      </div>
+      <div class="tel rv">
+        <a href="tel:000-0000-0000"><img src="svg/phone.svg" alt="">000-0000-0000</a>
+        <p>受付時間　平日9:00〜17:00<br>（土日祝除く）</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr" id="ftr">
+  <div class="wave flipx" aria-hidden="true" style="height:clamp(60px,10.6vw,160px);--c:#5c422b"></div>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="svg/logo-tsuchinowa.svg" alt="つちのわ TSUCHINOWA" width="274" height="118">
+        <p class="f-slogan">土がめぐれば、未来もめぐる。</p>
+        <p>運営：株式会社土めぐり<br>TSUCHI MEGURI Inc.</p>
+        <div class="sns">
+          <a href="#" aria-label="Instagram"><img src="svg/insta.svg" alt="" width="28" height="28"></a>
+          <a href="#" aria-label="X"><img src="svg/x.svg" alt="" width="28" height="28" style="filter:brightness(0) invert(.92)"></a>
+        </div>
+      </div>
+      <div class="f-col"><h2>会社概要</h2><dl>
+        <div><dt>所在地</dt><dd>長野県○○市○○○</dd></div>
+        <div><dt>設立</dt><dd>2020年7月1日</dd></div>
+        <div><dt>事業</dt><dd>堆肥製造・生産者支援・研修</dd></div></dl></div>
+      <div class="f-col"><h2>サイトマップ</h2><ul>
+        <li><a href="#about">私たちについて</a></li><li><a href="#products">商品について</a></li><li><a href="#report">はたけからのたより</a></li><li><a href="#community">活動・取り組みについて</a></li><li><a href="#community">資源循環の仕組み</a></li><li><a href="#community">地域連携・食育</a></li><li><a href="#contact">生産者・法人の方へ</a></li></ul></div>
+      <div class="f-col"><h2>サイトのご利用について</h2><ul>
+        <li><a href="#">採用情報</a></li><li><a href="#">よくあるご質問</a></li><li><a href="#">プライバシーポリシー</a></li><li><a href="#">特定商取引法に基づく表記</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 TSUCHI MEGURI Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="sp-bar" id="spBar" aria-label="クイックリンク">
+  <a class="btn btn--ghost" href="#products" tabindex="-1">商品を見る</a>
+  <a class="btn btn--leaf" href="#contact" tabindex="-1">お問い合わせ<svg class="arw" aria-hidden="true"><use href="#arw"/></svg></a>
+</div>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+  /* ヘッダー：一定量スクロールしたら小さく、下へスクロール中は隠し、上へ戻すと出す */
+  const hdr=$('#hdr'), hcta=$('.hcta');
+  let lastY=scrollY, ticking=false;
+  const onScroll=()=>{
+    const y=scrollY, compact=y>140;
+    hdr.classList.toggle('is-compact',compact);
+    hcta.tabIndex=compact?0:-1;
+    if(!document.body.classList.contains('menu-open')) hdr.classList.toggle('is-hidden',y>600&&y>lastY+2);
+    if(y<lastY-2) hdr.classList.remove('is-hidden');
+    lastY=y; ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+  hdr.addEventListener('focusin',()=>hdr.classList.remove('is-hidden'));
+
+  /* 現在地のナビ */
+  const links=$$('.gnav a');
+  const inView=new Set();
+  const secIO=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?inView.add(e.target.id):inView.delete(e.target.id));const id=[...inView].pop();links.forEach(a=>a.setAttribute('aria-current',!!id&&a.getAttribute('href')==='#'+id))},{rootMargin:'-45% 0px -50% 0px'});
+  ['about','products','community','report','news'].forEach(id=>secIO.observe(document.getElementById(id)));
+
+  /* SPメニュー */
+  const btn=$('#menuBtn'),drawer=$('#drawer'),lbl=$('#menuLbl');
+  const setMenu=open=>{document.body.classList.toggle('menu-open',open);drawer.classList.toggle('open',open);drawer.setAttribute('aria-hidden',!open);btn.setAttribute('aria-expanded',open);lbl.textContent=open?'Close':'Menu';btn.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');document.body.style.overflow=open?'hidden':'';if(open)hdr.classList.remove('is-hidden')};
+  btn.addEventListener('click',()=>setMenu(!drawer.classList.contains('open')));
+  drawer.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open')){setMenu(false);btn.focus()}});
+
+  /* MV：yachiyo-egg の Swiper の実測値（speed 2000ms・ease・delay 4000ms・loop・centeredSlides）で、帯全体を一緒に送る */
+  const hero=$('#hero'),mv=$('#mv'),track=$('#mvTrack'),orig=[...track.children],n=orig.length,dots=$$('.dot'),pp=$('#pp'),SPEED=2000,DELAY=4000;
+  const mk=el=>{const c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.removeAttribute('role');c.querySelector('img').alt='';return c};
+  orig.slice(-2).reverse().forEach(el=>track.prepend(mk(el)));orig.slice(0,2).forEach(el=>track.append(mk(el)));
+  let idx=2,timer=null,paused=reduce,moving=false;
+  const place=()=>{const sw=orig[0].getBoundingClientRect().width,gap=parseFloat(getComputedStyle(track).columnGap)||0;track.style.transform=`translateX(${mv.clientWidth/2-sw/2-idx*(sw+gap)}px)`};
+  const mark=()=>{const k=((idx-2)%n+n)%n;dots.forEach((d,i)=>d.setAttribute('aria-current',i===k));orig.forEach((s,i)=>s.setAttribute('aria-hidden',i!==k))};
+  const go=i=>{if(moving)return;moving=!reduce;idx=i;track.classList.toggle('anim',!reduce);place();mark();if(reduce)settle()};
+  const settle=()=>{moving=false;if(idx>=n+2||idx<2){idx=idx>=n+2?idx-n:idx+n;track.classList.remove('anim');place();void track.offsetWidth}schedule()};
+  track.addEventListener('transitionend',e=>{if(e.target===track)settle()});
+  const schedule=()=>{clearTimeout(timer);if(!paused)timer=setTimeout(()=>go(idx+1),DELAY)};
+  dots.forEach((d,i)=>d.addEventListener('click',()=>{const k=((idx-2)%n+n)%n;if(i!==k)go(idx+(i-k))}));
+  const setPaused=p=>{paused=p;pp.setAttribute('aria-label',p?'スライドを再生':'スライドを一時停止');pp.querySelector('use').setAttribute('href',p?'#play':'#pause');if(p)clearTimeout(timer);else if(!moving)schedule()};
+  pp.addEventListener('click',()=>setPaused(!paused));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!paused&&!moving)schedule()});
+  new ResizeObserver(()=>{track.classList.remove('anim');place()}).observe(mv);
+  place();mark();setPaused(paused);
+
+  /* SPの横スクロール：前後ボタン（端では押せない） */
+  $$('.scroller-nav').forEach(nav=>{const list=document.getElementById(nav.dataset.for),[prev,next]=nav.querySelectorAll('button');
+    const upd=()=>{prev.disabled=list.scrollLeft<8;next.disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-8};
+    nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=list.firstElementChild.getBoundingClientRect().width+20;list.scrollBy({left:w*Number(b.dataset.d),behavior:reduce?'auto':'smooth'})});
+    list.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
+
+  /* SP下端の導線：ヒーローを過ぎたら出し、お問い合わせ欄とフッターが見えたら隠す */
+  const bar=$('#spBar'),vis={hero:true,contact:false,ftr:false};
+  const barUpd=()=>{const show=!vis.hero&&!vis.contact&&!vis.ftr;bar.classList.toggle('show',show);bar.querySelectorAll('a').forEach(a=>a.tabIndex=show?0:-1)};
+  const barIO=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);barUpd()},{threshold:0});
+  ['hero','contact','ftr'].forEach(id=>barIO.observe(document.getElementById(id)));
+
+  /* 出現 */
+  const els=$$('.rv,.stg');
+  if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+}
+</script>
+<p class="pf-notice" style="margin:0;padding:14px 16px 18px;text-align:center;font:12px/1.6 'Noto Sans JP',sans-serif;color:#777;background:#f4f4f2;">※ このサイトはポートフォリオ用に制作した架空のサイトです。実在の企業・団体・商品とは関係ありません。</p>
+</body>
+</html>
